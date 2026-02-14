@@ -1,0 +1,41 @@
+name: Automated API Tests
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  test-api:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 1. جلب الكود من المستودع
+    - name: Checkout Code
+      uses: actions/checkout@v4
+
+    # 2. تثبيت Node.js (البيئة التشغيلية)
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    # 3. تثبيت Newman وأداة التقارير
+    - name: Install Newman & Reporter
+      run: |
+        npm install -g newman
+        npm install -g newman-reporter-htmlextra
+
+    # 4. تشغيل الاختبارات (تأكد أن أسماء الملفات هنا تطابق ملفاتك 100%)
+    - name: Run API Tests
+      run: |
+        newman run Booker-API-Sentinel.postman_collection.json -e Env.json -r cli,htmlextra --reporter-htmlextra-export report.html
+
+    # 5. رفع التقرير (يتم الرفع حتى لو فشلت الاختبارات)
+    - name: Upload Test Report
+      if: always() 
+      uses: actions/upload-artifact@v4
+      with:
+        name: API-Test-Report
+        path: report.html
