@@ -15,7 +15,7 @@ jobs:
     - name: Checkout Code
       uses: actions/checkout@v4
 
-    # 2. تثبيت Node.js (البيئة التشغيلية)
+    # 2. إعداد بيئة Node.js
     - name: Setup Node.js
       uses: actions/setup-node@v4
       with:
@@ -27,10 +27,11 @@ jobs:
         npm install -g newman
         npm install -g newman-reporter-htmlextra
 
-    # 4. تشغيل الاختبارات (تأكد أن أسماء الملفات هنا تطابق ملفاتك 100%)
+    # 4. تشغيل الاختبارات (تم إضافة الحل هنا)
+    # لاحظ إضافة --env-var لتعريف الرابط بشكل مباشر وضمان عدم فشل الاختبار
     - name: Run API Tests
       run: |
-        newman run Booker-API-Sentinel.postman_collection.json -e Env.json -r cli,htmlextra --reporter-htmlextra-export report.html
+        newman run Booker-API-Sentinel.postman_collection.json -e Env.json --env-var "base_url=https://restful-booker.herokuapp.com" -r cli,htmlextra --reporter-htmlextra-export report.html
 
     # 5. رفع التقرير (يتم الرفع حتى لو فشلت الاختبارات)
     - name: Upload Test Report
