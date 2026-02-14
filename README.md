@@ -54,6 +54,9 @@ This project goes beyond simple status checks; it implements a full **End-to-End
 
 ## 📊 Test Results Preview
 *(Add a screenshot of your HTML report here)*
+<img width="1373" height="727" alt="Screenshot 2026-02-14 223554" src="https://github.com/user-attachments/assets/da66a9bb-c578-4d4f-8512-4ed3b422dadb" />
+<img width="1397" height="842" alt="Screenshot 2026-02-14 223616" src="https://github.com/user-attachments/assets/dae84337-3e89-4b1a-a2a5-4056a39ac38a" />
 
 ---
+
 Developed by **[Your Name]** *Quality Assurance Engineer*
